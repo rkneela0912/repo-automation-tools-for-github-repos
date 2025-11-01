@@ -1,0 +1,36 @@
+{
+  "name": "first-time-contributor-greeter",
+  "version": "1.0.0",
+  "description": "Welcome first-time contributors with personalized messages to build a welcoming open-source community",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "ncc build src/index.js -o dist --source-map --license licenses.txt"
+  },
+  "keywords": [
+    "github-action",
+    "first-time-contributor",
+    "welcome",
+    "community",
+    "open-source",
+    "contributor-experience",
+    "automation"
+  ],
+  "author": "rkneela0912",
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^1.10.1",
+    "@actions/github": "^6.0.0"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.38.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rkneela0912/first-time-contributor-greeter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rkneela0912/first-time-contributor-greeter/issues"
+  },
+  "homepage": "https://github.com/rkneela0912/first-time-contributor-greeter#readme"
+}
+

@@ -1,0 +1,47 @@
+name: Welcome New Contributors with Custom Messages
+
+on:
+  pull_request_target:
+    types: [opened]
+  issues:
+    types: [opened]
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+    
+    steps:
+      - name: Greet first-time contributors
+        uses: rkneela0912/first-time-contributor-greeter@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          add_label: 'first-time-contributor'
+          pr_message: |
+            🎉 Awesome! @{{author}}, you just opened your first PR!
+            
+            We're excited to have you contribute. Here's what happens next:
+            1. A maintainer will review your code
+            2. We might request some changes
+            3. Once approved, we'll merge it!
+            
+            **Pro tips:**
+            - Keep PRs small and focused
+            - Add tests if applicable
+            - Update documentation
+            
+            Thanks for being part of our community! 💻
+          issue_message: |
+            👋 Hey @{{author}}! Thanks for opening your first issue.
+            
+            We love hearing from our community! A maintainer will review this soon.
+            
+            **While you wait:**
+            - Check if similar issues exist
+            - Add more details if needed
+            - Star the repo if you find it useful ⭐
+            
+            Cheers! 🚀
+

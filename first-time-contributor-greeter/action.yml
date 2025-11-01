@@ -1,0 +1,55 @@
+name: 'First Time Contributor Greeter'
+description: 'Automatically welcome first-time contributors with a personalized message on their first PR or issue'
+author: 'rkneela0912'
+
+inputs:
+  github_token:
+    description: 'GitHub token for API access (use secrets.GITHUB_TOKEN)'
+    required: true
+  pr_message:
+    description: 'Custom welcome message for first-time PR contributors. Use {{author}} for username placeholder.'
+    default: |
+      👋 Hello @{{author}}, thank you for your first contribution to this project!
+      
+      We're excited to have you as part of our community. Your pull request will be reviewed soon.
+      
+      While you wait, feel free to:
+      - ⭐ Star the repository if you find it useful
+      - 📖 Check out our [contributing guidelines](CONTRIBUTING.md)
+      - 💬 Join the discussion in other issues
+      
+      Thank you for helping make this project better! 🎉
+    required: false
+  issue_message:
+    description: 'Custom welcome message for first-time issue creators. Use {{author}} for username placeholder.'
+    default: |
+      👋 Hello @{{author}}, thank you for opening your first issue!
+      
+      We appreciate you taking the time to contribute. A maintainer will review your issue soon.
+      
+      In the meantime:
+      - ⭐ Star the repository if you find it helpful
+      - 📖 Check out our [documentation](README.md)
+      - 🔍 Search existing issues to see if your question has been answered
+      
+      Thanks for being part of our community! 🙌
+    required: false
+  add_label:
+    description: 'Label to add to first-time contributions (e.g., "first-time-contributor")'
+    default: ''
+    required: false
+
+outputs:
+  is_first_time:
+    description: 'Whether this is a first-time contribution (true/false)'
+  contribution_type:
+    description: 'Type of contribution (pr or issue)'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
+
+branding:
+  icon: 'heart'
+  color: 'pink'
+

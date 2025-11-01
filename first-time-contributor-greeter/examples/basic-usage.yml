@@ -1,0 +1,21 @@
+name: Greet First Time Contributors
+
+on:
+  pull_request_target:
+    types: [opened]
+  issues:
+    types: [opened]
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+    
+    steps:
+      - name: Greet first-time contributors
+        uses: rkneela0912/first-time-contributor-greeter@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
